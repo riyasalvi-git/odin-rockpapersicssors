@@ -2,29 +2,13 @@
 let humanScore = 0;
 let computerScore = 0;
 let round = 0;
-
-playGame(round);
-
-//  evaluate the number of rounds with if/else to see if have to play or just print the winner
-function playGame(round) {
-	if (round < 5) {   				//Play until 5 rounds are complete.
-		computerChoice = getComputerChoice();
-		let getHumanChoice = prompt("What do you choose?");
-		humanChoice = getHumanChoice.toLowerCase();
-		playRound(humanChoice, computerChoice);
-	}
-	else {     					// Print winner
-		if (computerScore > humanScore) {
-			console.log("Computer wins! Computer score is " + computerScore + " while your score is " + humanScore + ".");
-		}
-		else if (humanScore > computerScore) {
-			console.log("You win! Your score is " + humanScore + " while computer score is " + computerScore + ".");
-		}
-		else {
-			console.log("Opps! Its a tie!.")
-		}
-	}
-}
+let getHumanChoice;
+const rockbut = document.querySelector('.rockbut');
+const paperbut = document.querySelector('.paperbut');
+const scissorsbut = document.querySelector('.scissorsbut');
+const mainDiv = document.querySelector('.div');
+const results = document.createElement('div');
+const winner = document.createElement('div');
 
 //get computer choice
 function getComputerChoice() {
@@ -44,8 +28,36 @@ function getComputerChoice() {
 	return choice;
 }
 
-// play a single round of the game and increment the number of rounds. 
-// input the rounds in playGame to play more rounds if needed. While printing the winner
+// get human Choice
+rockbut.addEventListener("click", () => {
+	getHumanChoice = "rock";
+	playGame();
+});
+
+paperbut.addEventListener("click", () => {
+	getHumanChoice = "paper";
+	playGame();
+});
+
+scissorsbut.addEventListener("click", () => {
+	getHumanChoice = "scissors";
+	playGame();
+});
+//  evaluate the number of rounds with if/else to see if have to play or just print the winner
+function playGame() {
+	let computerChoice = getComputerChoice();
+	let humanChoice = getHumanChoice;
+	playRound(humanChoice, computerChoice);
+	if (computerScore === 5) {
+		mainDiv.appendChild(winner);
+		winner.textContent = "Computer wins! Computer score is " + computerScore + " while your score is " + humanScore + ".";
+	}
+	else if (humanScore === 5) {
+		mainDiv.appendChild(winner);
+		winner.textContent = "You win! Your score is " + humanScore + " while computer score is " + computerScore + ".";
+	}
+}
+
 function playRound(humanChoice, computerChoice) {
 	let message;
 	switch (true) {
@@ -78,7 +90,7 @@ function playRound(humanChoice, computerChoice) {
 			break;
 	}
 
-	console.log("You chose " + humanChoice.toUpperCase() + " and computer chose " + computerChoice.toUpperCase() + "." + "\n" + message + " Your score is " + humanScore + " and computer score is " + computerScore);
-	++round;
-	playGame(round);    			// evaluate the number of rounds according to the previous increment to play more.
+	mainDiv.appendChild(results);
+	results.textContent = "You chose " + humanChoice.toUpperCase() + " and computer chose " + computerChoice.toUpperCase() + "." + "\n" + message + " Your score is " + humanScore + " and computer score is " + computerScore;
 }
+
